@@ -1,0 +1,87 @@
+/* ═══════════════════════════════════════
+   voice.css
+═══════════════════════════════════════ */
+
+.voice-btn {
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  border: 2px solid var(--aged);
+  background: white;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1rem;
+  line-height: 1;
+  transition: border-color 0.2s, background 0.2s, color 0.2s;
+  flex-shrink: 0;
+  color: var(--warm-gray);
+}
+
+.voice-btn.square {
+  border-radius: var(--radius-sm);
+}
+
+.voice-btn:hover {
+  border-color: var(--rust);
+  color: var(--rust);
+}
+
+.voice-btn.listening {
+  border-color: var(--rust);
+  background: var(--rust);
+  color: white;
+  animation: voicePulse 1.2s infinite;
+}
+
+@keyframes voicePulse {
+  0%   { box-shadow: 0 0 0 0   rgba(196, 98, 45, 0.4); }
+  70%  { box-shadow: 0 0 0 12px rgba(196, 98, 45, 0); }
+  100% { box-shadow: 0 0 0 0   rgba(196, 98, 45, 0); }
+}
+
+/* ── Voice hint ── */
+.voice-hint {
+  font-size: 0.65rem;
+  color: var(--rust);
+  letter-spacing: 0.06em;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.3s;
+  margin-top: 0.4rem;
+  display: flex;
+  align-items: center;
+  gap: 0.4rem;
+}
+
+.voice-hint.visible {
+  opacity: 1;
+}
+
+/* ── Waveform animation ── */
+.voice-wave {
+  display: inline-flex;
+  align-items: center;
+  gap: 2px;
+  height: 12px;
+}
+
+.voice-wave span {
+  display: block;
+  width: 2px;
+  background: var(--rust);
+  border-radius: 2px;
+  animation: waveBar 0.8s ease-in-out infinite;
+}
+
+.voice-wave span:nth-child(1) { height: 3px;  animation-delay: 0s; }
+.voice-wave span:nth-child(2) { height: 8px;  animation-delay: 0.1s; }
+.voice-wave span:nth-child(3) { height: 12px; animation-delay: 0.2s; }
+.voice-wave span:nth-child(4) { height: 6px;  animation-delay: 0.3s; }
+.voice-wave span:nth-child(5) { height: 3px;  animation-delay: 0.4s; }
+
+@keyframes waveBar {
+  0%, 100% { transform: scaleY(0.4); }
+  50%       { transform: scaleY(1); }
+}

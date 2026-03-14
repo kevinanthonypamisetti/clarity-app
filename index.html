@@ -1,0 +1,229 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Clarity — Think, Focus, Do</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;1,400&family=DM+Mono:wght@300;400;500&family=Libre+Baskerville:ital@0;1&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="css/variables.css" />
+  <link rel="stylesheet" href="css/base.css" />
+  <link rel="stylesheet" href="css/components.css" />
+  <link rel="stylesheet" href="css/login.css" />
+  <link rel="stylesheet" href="css/nav.css" />
+  <link rel="stylesheet" href="css/thoughts.css" />
+  <link rel="stylesheet" href="css/tasks.css" />
+  <link rel="stylesheet" href="css/reflect.css" />
+  <link rel="stylesheet" href="css/chat.css" />
+</head>
+<body>
+
+  <!-- LOGIN -->
+  <div id="loginScreen">
+    <div class="login-card">
+      <div class="login-logo">clar<span>ity</span></div>
+      <div class="login-tagline">your personal focus &amp; thought companion</div>
+      <label class="login-label" for="loginName">Your name</label>
+      <input class="login-input" id="loginName" type="text" placeholder="e.g. Arjun, Priya, Alex…" autocomplete="off" />
+      <button class="login-btn" id="loginBtn">Enter your space →</button>
+      <div class="login-users hidden" id="loginUsersSection">
+        <div class="login-users-label">Return as</div>
+        <div class="user-pills" id="userPills"></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- APP -->
+  <div id="app" class="app-hidden">
+
+    <nav id="mainNav">
+      <div class="logo">clar<span>ity</span></div>
+      <div class="nav-tabs">
+        <button class="nav-tab active" data-page="thoughts">Thoughts</button>
+        <button class="nav-tab" data-page="tasks">Tasks</button>
+        <button class="nav-tab" data-page="reflect">Reflect</button>
+        <button class="nav-tab" data-page="chat">✦ Chat</button>
+      </div>
+      <div class="nav-right">
+        <div class="user-badge" id="userBadge">
+          <div class="user-avatar" id="navAvatar">?</div>
+          <span id="navName">—</span>
+          <span class="logout-hint">· exit</span>
+        </div>
+      </div>
+    </nav>
+
+    <div class="quote-strip" id="quoteStrip"></div>
+
+    <!-- THOUGHTS -->
+    <section class="page active" id="page-thoughts">
+      <div class="hero">
+        <div class="hero-eyebrow">Mind Dump</div>
+        <h1>What's <em>really</em> on your mind?</h1>
+        <p class="hero-sub">No filtering. No judgment. Speak or type — every thought becomes part of your personal knowledge base.</p>
+      </div>
+      <div class="thought-arena">
+        <div class="section-label">Brain Dump</div>
+        <div class="voice-input-row">
+          <button class="voice-btn" id="voiceThought" data-target="thoughtInput">🎙️</button>
+          <textarea class="thought-textarea" id="thoughtInput" placeholder="Start writing anything… 'I keep putting off the project because…'"></textarea>
+        </div>
+        <div class="voice-hint" id="voiceHint-thoughtInput">
+          <span class="voice-wave"><span></span><span></span><span></span><span></span><span></span></span>
+          Listening — speak freely
+        </div>
+        <div class="thought-actions">
+          <span class="char-count" id="charCount">0 chars</span>
+          <div class="thought-btns">
+            <button class="btn-secondary" id="tagProcrastin">📌 Procrastination</button>
+            <button class="btn-secondary" id="tagIdea">💡 Idea</button>
+            <button class="btn-primary" id="saveThoughtBtn">Release it →</button>
+          </div>
+        </div>
+        <div class="tags-filter" id="thoughtsFilter">
+          <button class="filter-tag active" data-filter="all">All</button>
+          <button class="filter-tag" data-filter="procrastination">Procrastination</button>
+          <button class="filter-tag" data-filter="anxiety">Anxiety</button>
+          <button class="filter-tag" data-filter="idea">Ideas</button>
+          <button class="filter-tag" data-filter="unclear">Unclear</button>
+        </div>
+        <div id="thoughtsGrid"></div>
+      </div>
+    </section>
+
+    <!-- TASKS -->
+    <section class="page" id="page-tasks">
+      <div class="hero hero--compact">
+        <div class="hero-eyebrow">Action Space</div>
+        <h1>What will you <em>actually</em> do today?</h1>
+        <p class="hero-sub">Three meaningful things beats a list of twenty.</p>
+      </div>
+      <div class="tasks-layout">
+        <div class="tasks-main">
+          <div class="section-label">Add Task</div>
+          <div class="task-input-row">
+            <input class="task-input" id="taskInput" type="text" placeholder="What needs doing?" />
+            <button class="voice-btn voice-btn--square" id="voiceTask" data-target="taskInput">🎙️</button>
+            <select class="priority-select" id="taskPriority">
+              <option value="high">🔴 High</option>
+              <option value="med" selected>🟡 Med</option>
+              <option value="low">⚪ Low</option>
+            </select>
+            <button class="btn-primary" id="addTaskBtn">Add</button>
+          </div>
+          <div class="voice-hint" id="voiceHint-taskInput">
+            <span class="voice-wave"><span></span><span></span><span></span><span></span><span></span></span>
+            Say the task aloud
+          </div>
+          <div class="section-label" style="margin-top:1.5rem">Today's List</div>
+          <div id="taskList"></div>
+        </div>
+        <div class="tasks-sidebar">
+          <div class="timer-widget">
+            <div class="timer-label">Focus Timer</div>
+            <div class="timer-display" id="timerDisplay">25:00</div>
+            <div class="timer-controls">
+              <button class="timer-btn" id="timerStart">Start</button>
+              <button class="timer-btn" id="timerPause">Pause</button>
+              <button class="timer-btn" id="timerReset">Reset</button>
+            </div>
+          </div>
+          <div class="stats-card">
+            <div class="stats-title">Today's Progress</div>
+            <div class="stat-row"><span class="stat-label">Completed</span><span class="stat-val" id="statDone">0</span></div>
+            <div class="stat-row"><span class="stat-label">Remaining</span><span class="stat-val" id="statLeft">0</span></div>
+            <div class="progress-wrap">
+              <div class="progress-label"><span>Progress</span><span id="progressPct">0%</span></div>
+              <div class="progress-bar-bg"><div class="progress-bar-fill" id="progressBar"></div></div>
+            </div>
+          </div>
+          <div class="focus-card">
+            <div class="focus-card-title">Focus Picks</div>
+            <p class="focus-card-sub">High-priority items for today.</p>
+            <div id="focusPicks"></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- REFLECT -->
+    <section class="page" id="page-reflect">
+      <div class="reflect-layout">
+        <div class="hero-eyebrow reflect-eyebrow">Daily Reflection</div>
+        <h1 class="reflect-title">Evening Check-In</h1>
+        <p class="reflect-sub">Answer what feels true. Your responses enrich your knowledge base.</p>
+        <div id="promptCards"></div>
+        <div class="reflect-box hidden" id="aiInsight">
+          <div class="reflect-label"><div class="reflect-dot"></div>Clarity Insight</div>
+          <p class="reflect-text" id="insightText"></p>
+          <div class="reflect-question" id="insightQuestion"></div>
+        </div>
+        <div class="reflect-cta">
+          <button class="btn-primary" id="generateInsightBtn">Generate Insight ✦</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- CHAT -->
+    <section class="page" id="page-chat">
+      <div class="chat-layout">
+        <div class="chat-history-panel">
+          <div class="chat-history-header">
+            <span class="chat-history-title">Conversations</span>
+            <button class="new-chat-btn" id="newChatBtn">+ New</button>
+          </div>
+          <div class="chat-list" id="chatList"></div>
+        </div>
+        <div class="chat-main">
+          <div class="chat-main-header">
+            <span class="chat-main-title" id="chatTitle">New Conversation</span>
+            <div class="chat-rag-badge">🧠 RAG · <span id="ragContextCount">0</span> memories</div>
+          </div>
+          <div class="chat-messages" id="chatMessages">
+            <div class="welcome-chat" id="welcomeChat">
+              <div class="welcome-chat-icon">🌿</div>
+              <div class="welcome-chat-title">Your clarity companion</div>
+              <p class="welcome-chat-sub">I know your thoughts, tasks, and reflections. Ask me anything — I'll draw on your personal context to help you think clearly.</p>
+            </div>
+          </div>
+          <div class="rag-searching hidden" id="ragSearching">
+            🔍 Searching your knowledge base
+            <span class="rag-dot-anim"><span>.</span><span>.</span><span>.</span></span>
+          </div>
+          <div class="chat-suggestions" id="chatSuggestions">
+            <button class="chat-suggestion" data-text="Why do I keep procrastinating?">Why do I keep procrastinating?</button>
+            <button class="chat-suggestion" data-text="What should I focus on today?">What should I focus on today?</button>
+            <button class="chat-suggestion" data-text="Help me break down my anxiety">Help me break down my anxiety</button>
+            <button class="chat-suggestion" data-text="Summarise my recent thoughts">Summarise my recent thoughts</button>
+          </div>
+          <div class="chat-input-area">
+            <button class="voice-btn voice-btn--rounded" id="voiceChat" data-target="chatInput">🎙️</button>
+            <textarea class="chat-textarea" id="chatInput" placeholder="Ask anything… or speak using the mic" rows="1"></textarea>
+            <button class="chat-send-btn" id="chatSendBtn">↑</button>
+          </div>
+          <div class="voice-hint" id="voiceHint-chatInput" style="padding:0 1rem 0.6rem">
+            <span class="voice-wave"><span></span><span></span><span></span><span></span><span></span></span>
+            Listening…
+          </div>
+        </div>
+      </div>
+    </section>
+
+  </div>
+
+  <div class="toast" id="toast"></div>
+
+  <script src="js/constants.js"></script>
+  <script src="js/storage.js"></script>
+  <script src="js/rag.js"></script>
+  <script src="js/voice.js"></script>
+  <script src="js/ui.js"></script>
+  <script src="js/thoughts.js"></script>
+  <script src="js/tasks.js"></script>
+  <script src="js/timer.js"></script>
+  <script src="js/reflect.js"></script>
+  <script src="js/chat.js"></script>
+  <script src="js/auth.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>
